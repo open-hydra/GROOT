@@ -13,7 +13,7 @@ contains
     use GROOT_Advanced_Types_m, only: GROOT_simulation_type
     use GROOT_Config_Types_m,   only: obj_sim_param, obj_io
     use GROOT_Global_m,         only: GROOT_phase_prefix
-    use GROOT_IO_Solution,      only: write_solution
+    use GROOT_IO_Solution,      only: write_solution, Clean_Output_Parts
     use GROOT_IO_Wall,          only: Initialize_Wall_File, Write_Wall_Solution
     implicit none
     type(GROOT_simulation_type), intent(inout) :: simulation
@@ -33,6 +33,9 @@ contains
     !! Write wall solution
     call Initialize_Wall_File(simulation%domain)
     call Write_Wall_Solution(simulation%domain, trim(GROOT_phase_prefix)//'wall', obj_io%sol_format)
+
+    !! The temporary files of the outputs that a write could not remove
+    call Clean_Output_Parts()
 
   end subroutine GROOT_postprocess
 

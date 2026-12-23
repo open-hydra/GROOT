@@ -118,7 +118,8 @@ contains
   subroutine Write_Wall_Solution(grid, file, fmt)
     use Lib_VTK
     use Lib_Tecplot
-    use GROOT_IO_Solution, only: vtk_varnames
+    use GROOT_Config_Types_m, only: obj_io
+    use GROOT_IO_Solution, only: vtk_varnames, Warn_Not_Written
     implicit none
     type(GROOT_domain_type), intent(in)  :: grid
     character(len=*),        intent(in)  :: file
@@ -141,7 +142,8 @@ contains
       E_IO = vtk_write_structured_multiblock(orion=IOwall, &
                vtspath=trim(localpath_vtk)//trim(file), &
                vtmpath=trim(path)//trim(file), &
-               varnames=vtknames, time=grid%time)
+               varnames=vtknames, time=grid%time, mode=trim(obj_io%atomic_output))
+      if (E_IO /= 0) call Warn_Not_Written(trim(path)//trim(file)//'.vtm', E_IO)
     else
       if (index(fmt, 'binary') > 0) then
         IOwall%tec%format = 'binary'
@@ -151,7 +153,8 @@ contains
         IOwall%tec%extension = '.tec'
       end if
       E_IO = tec_write_structured_multiblock(orion=IOwall, varnames=Owallnames, &
-               filename=trim(path)//trim(file)//trim(IOwall%tec%extension))
+               filename=trim(path)//trim(file)//trim(IOwall%tec%extension), mode=trim(obj_io%atomic_output))
+      if (E_IO /= 0) call Warn_Not_Written(trim(path)//trim(file)//trim(IOwall%tec%extension), E_IO)
     end if
   end subroutine Write_Wall_Solution
 

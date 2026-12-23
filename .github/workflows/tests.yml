@@ -2,7 +2,7 @@
 # range, FiNeR as a submodule), and every test program of test/. GROOT's tests are programs, not
 # CTest tests: each step below runs one in its folder (it writes OUTPUT/ there), then its verify.py where it has one
 # (exit 1 above its threshold). They build mesh and field in memory and read no case file; only vtk_io writes and reads
-# VTK files, which it makes itself.
+# VTK files, which it makes itself, and atomic_output writes Tecplot and VTK files and runs bin/GROOT on folders it makes.
 # docs.yml (the Zensical site) is separate.
 name: Tests
 
@@ -79,7 +79,7 @@ jobs:
             -DUSE_TECIO=OFF
 
       - name: Build
-        # bin/GROOT and the seven test programs, in test/<case>/bin/.
+        # bin/GROOT and the nine test programs, in test/<case>/bin/.
         id: build
         run: cmake --build build --parallel $(nproc)
 
@@ -177,3 +177,9 @@ jobs:
         run: |
           ulimit -s unlimited
           ./bin/vtk_io
+
+      - name: "atomic_output: a failed write warns and keeps the old files, false writes in place, leftovers removed, a wrong value refused"
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        working-directory: test/atomic_output
+        timeout-minutes: 10
+        run: bash run.sh

@@ -123,6 +123,25 @@ The output format is controlled by `sol-format` in `[GROOT-IO]`.
     `OUTPUT/wall.tec` (the wall temperatures from MOSE) is always read as Tecplot ASCII, whatever `[MOSE-IO] sol-format`
     says. The wall file GROOT writes, `rad-wall`, follows `[GROOT-IO] sol-format`.
 
+### How a File Is Replaced
+
+`rad-field` and `rad-wall` are never seen half written. With `atomic-output = true` in `[GROOT-IO]`, the default,
+GROOT writes each under a temporary name (`OUTPUT/rad-field.part.tec` for `OUTPUT/rad-field.tec`), forces it to the
+disk and renames it over the previous file: a reader during the write, a killed run, a full disk or a crash of the
+machine finds the previous file or the new one, complete. VTK block files go in two sets in turn, `<block>.vts` and
+`<block>.b.vts`: open a solution through its `.vtm`.
+
+| `atomic-output` | The write |
+|-----------------|-----------|
+| `true` | temporary file, forced to the disk, renamed over the previous one |
+| `nosync` | the same without forcing it to the disk: only a crash of the machine may leave a file whose data had not reached the disk |
+| `false` | written in place: no room for a second copy is needed, and an interrupted write leaves the file broken |
+
+Any other value stops GROOT at the set-up. A file that cannot be written does not stop the run: GROOT prints
+`[WARNING] OUTPUT/rad-field.tec was not written (status N)` and keeps the previous file. The temporary files that a
+killed run leaves for `rad-field` and `rad-wall` are removed at the start of the next run and at the normal end of a
+run.
+
 ### Output Variables
 
 The radiative field file (`rad-field.*`) contains one zone per block. Variables depend on the spectral model:
