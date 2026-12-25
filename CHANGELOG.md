@@ -6,6 +6,21 @@ change a build.
 
 ## [Unreleased]
 
+### Added
+
+- `[GROOT-IO] atomic-output` (`true`, `nosync`, `false`; default `true`): `rad-field` and `rad-wall` replace the
+  previous files only when complete, written under a temporary name (`rad-field.part.tec`), forced to the disk and
+  renamed over them; `nosync` does not force them, `false` writes in place. VTK block files go in two sets in turn,
+  `<block>.vts` and `<block>.b.vts`. Another value stops the set-up. See [Using GROOT](docs/user/using.md).
+- The temporary files that a killed run left are removed at the set-up and at the normal end of a run.
+- `atomic_output` test (program and `run.sh`, run in CI).
+
+### Changed
+
+- An output that cannot be written warns, `[WARNING] <file> was not written (status N)`, and keeps the previous file;
+  the run goes on. Before, the status of the writer was not looked at.
+- `vtk_io` takes the block files of the wall from the `.vtm`.
+
 ## [1.0.0] - 2026-11-14
 
 ### Added
