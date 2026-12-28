@@ -24,6 +24,10 @@ contains
     call reg%add( sec, 'sol-format', obj_io%sol_format, 'tecplot ascii', 'Radiative Solution (OUTPUT/rad-field.*) format', &
      'tecplot ascii, tecplot binary, vtk ascii, vtk raw', .false. )   
 
+    call reg%add( sec, 'atomic-output', obj_io%atomic_output, 'true', 'How the solution and wall files replace the '// &
+     'previous ones: true, a temporary file forced to the disk and renamed over it; nosync, the same not forced; '// &
+     'false, written in place', 'true, nosync, false', .false. )
+
   end subroutine Register_IO
 
 

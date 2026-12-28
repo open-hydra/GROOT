@@ -338,7 +338,7 @@ Key CMake options:
 
 | Variable | Default | Library |
 |----------|---------|---------|
-| `FETCHCONTENT_SOURCE_DIR_ORION` | none: the release of `deps.lock`, or the newest 2.x from 2.1.0 on, in `lib/ORION/` | ORION I/O (an external clone) |
+| `FETCHCONTENT_SOURCE_DIR_ORION` | none: the release of `deps.lock`, or the newest 2.x from 2.3.0 on, in `lib/ORION/` | ORION I/O (an external clone) |
 | `FETCHCONTENT_SOURCE_DIR_FINER` | none: the submodule `lib/FiNeR/` | FiNeR INI parser (an external clone) |
 | `GROOT_FINER_DEPS` | `FREE` | FiNeR's five libraries: default branches (`FREE`) or tested releases (`BACKUP`) |
 | `GROOT_PIN_CHECK` | `FATAL_ERROR` | `WARNING` builds a library that is not the required release |

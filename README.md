@@ -56,7 +56,7 @@ See the [Quick Start](https://open-hydra.github.io/GROOT/getting-started/quick-s
 
 ## Dependencies
 
-GROOT is built on top of two companion libraries: ORION by release (any 2.x from 2.1.0 on, checked out by the
+GROOT is built on top of two companion libraries: ORION by release (any 2.x from 2.3.0 on, checked out by the
 configure) and FiNeR (a Git submodule, v2.3.0; the configure clones its own libraries). See
 [Versioning](https://open-hydra.github.io/GROOT/development/versioning/).
 

@@ -306,7 +306,9 @@ contains
     real(R8), allocatable :: vals(:)
     integer :: u, fsize, s, n, i1, i2, p0, off, nbytes, ios, q
 
-    file = 'OUTPUT/vtk/rad-wall'//trim(IOwall%block(bw)%name)//'.vts'
+    !! The block file as OUTPUT/rad-wall.vtm lists it: ORION writes the blocks in two sets in turn, <block>.vts and
+    !! <block>.b.vts, and the formats of this test write the walls twice
+    file = 'OUTPUT/'//listed_file('OUTPUT/rad-wall.vtm', bw)
     open(newunit=u, file=trim(file), access='stream', form='unformatted', status='old', iostat=ios)
     call check(ios == 0, 'the block file '//trim(file)//' exists')
     if (ios /= 0) return
@@ -354,6 +356,33 @@ contains
       deallocate(vals)
     end do
   end subroutine check_wall_vars
+
+  !! The file attribute of the n-th DataSet of a .vtm, '' when there is none
+  function listed_file(vtm, n) result(name)
+    character(len=*), intent(in) :: vtm
+    integer,          intent(in) :: n
+    character(len=256) :: name
+    character(len=512) :: line
+    integer :: u, ios, i1, i2, k
+    name = ''
+    k = 0
+    open(newunit=u, file=trim(vtm), status='old', action='read', iostat=ios)
+    if (ios /= 0) return
+    do
+      read(u, '(A)', iostat=ios) line
+      if (ios /= 0) exit
+      if (index(line, '<DataSet') == 0) cycle
+      k = k + 1
+      if (k < n) cycle
+      i1 = index(line, 'file="')
+      if (i1 > 0) then
+        i2 = index(line(i1+6:), '"')
+        if (i2 > 1) name = line(i1+6:i1+4+i2)
+      end if
+      exit
+    end do
+    close(u)
+  end function listed_file
 
   !! ----------------------------------------------------------
   !! The gas field, written in Tecplot ASCII and read by GROOT, is the one that the VTK file gives

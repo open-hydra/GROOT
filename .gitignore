@@ -13,3 +13,6 @@ lib/ORION
 # Documentation site (zensical build) and Zensical's cache
 site
 .cache
+
+# Scratch folders of test/atomic_output/run.sh
+test/atomic_output/work

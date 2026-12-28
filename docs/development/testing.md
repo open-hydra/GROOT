@@ -18,6 +18,7 @@ graph TD
             QD["quadrilateral/<br/>scalene trapezoid slab"]
             EM["emissivity/<br/>total emissivity vs analytical"]
             VT["vtk_io/<br/>VTK read and write"]
+            AO["atomic_output/<br/>file replacement"]
         end
         subgraph twoD ["2-D axisymmetric cases"]
             FC["finite_cylinder/<br/>cylinder R=1m, L=2m"]
@@ -43,6 +44,7 @@ graph TD
 | **emissivity** | Uniform isothermal medium | 3-D | Total emissivity vs analytical for gray, WSGG, SNBW, SNB |
 | **nozzle** | Rocket nozzle wedge mesh | 2-D axisym | Wall heat flux with H₂O+CO₂ CEA profile, four spectral models |
 | **vtk_io** | Two small blocks | 3-D | VTK ascii and raw: gas field read, solution and wall files written and read back |
+| **atomic_output** | One small block | 3-D | `atomic-output`: a failed write warns and keeps the old files, `false` writes in place, leftovers removed at the set-up and at the end, a wrong value refused (`run.sh`) |
 
 ---
 
@@ -180,4 +182,5 @@ solution exists) or numerically with independent codes:
 | `emissivity` | Analytical total emissivity formula |
 | `nozzle` | Legacy GROOT run (high-resolution reference) |
 | `vtk_io` | None: what is written is read back and compared (exactly for `raw`, to 10⁻⁶ for `ascii`) |
+| `atomic_output` | None: the files kept or written, byte for byte, and the warnings in the log |
 | `quadrilateral` | Old GROOT code (note: old code segfaulted — reference is indicative) |

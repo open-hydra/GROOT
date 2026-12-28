@@ -11,7 +11,7 @@ project(${solver} LANGUAGES Fortran CXX C)
 # - ORION.
 # Required by a range of releases with semver_dependency of cmake/SemVerDeps.cmake.
 # Standalone, the release is checked out in lib/ORION, out of the build folder, and kept in deps.lock (both git ignored); -DSEMVER_UPDATE=ALL selects the newest one again.
-set(GROOT_ORION_VERSION 2.1)
+set(GROOT_ORION_VERSION 2.3)
 set(GROOT_ORION_URL https://github.com/MarcoGrossi92/ORION.git)
 # - FiNeR.
 # Directly pinned at one release (bump the gitlink and the tag together).
@@ -144,4 +144,5 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
   add_subdirectory(test/emissivity)
   add_subdirectory(test/nozzle)
   add_subdirectory(test/vtk_io)
+  add_subdirectory(test/atomic_output)
 endif()

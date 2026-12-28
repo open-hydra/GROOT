@@ -13,7 +13,8 @@ contains
     use GROOT_Global_m
     use GROOT_Read_Ini,           only: Read_Inifile
     use GROOT_Assign_Setup,       only: Assign_Setup
-    use GROOT_IO_Solution,        only: read_bck, read_wall_tec, Output_Solution_Setup
+    use GROOT_IO_Solution,        only: read_bck, read_wall_tec, Output_Solution_Setup, Check_Atomic_Output, &
+                                        Clean_Output_Parts
     use GROOT_Mod_Allocate_Data,  only: Setup_Data_Structure
     use GROOT_Mod_Metrics,        only: Setup_Metrics, Wedge, Import_Face_Coords
     use GROOT_Mod_Bound,          only: Setup_Bound
@@ -30,6 +31,10 @@ contains
 
     !! Read input.ini → populate obj_* config objects
     call Read_Inifile(simulation)
+
+    !! How the outputs replace the previous files, and the temporary files that a killed run left
+    call Check_Atomic_Output()
+    call Clean_Output_Parts()
 
     !! Sync config objects → GROOT_Global_m globals (for physics files)
     call Assign_Setup()

@@ -68,6 +68,7 @@ module GROOT_Config_Types_m
     ! USER-DEFINED INPUTS
     character(len=clen) :: gas_format   !< Mesh format + encoding
     character(len=clen) :: sol_format   !< Output format + encoding
+    character(len=clen) :: atomic_output = 'true' !< How an output replaces the previous file: true, nosync or false
     ! Useful variables
     character(len=hlen) :: nameinit        !< Resolved gas-phase input filename
     character(4)        :: extension       !< File extension (.tec, .vtm, …)

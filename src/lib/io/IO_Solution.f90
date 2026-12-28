@@ -8,6 +8,9 @@ module GROOT_IO_Solution
   public :: read_wall_tec
   public :: vtk_varnames
   public :: IOtime
+  public :: Warn_Not_Written
+  public :: Check_Atomic_Output
+  public :: Clean_Output_Parts
 
   integer          :: io_error
   real(R8)         :: IOtime = 0.0_R8   !! time of the gas field (the VTK files hold it; Tecplot ones do not)
@@ -137,6 +140,44 @@ contains
 
 
   !! ----------------------------------------------------------
+  !! The warning of an output that was not written: the run goes on, and the previous file stays in its place.
+  subroutine Warn_Not_Written(file, status)
+    implicit none
+    character(len=*), intent(in) :: file
+    integer,          intent(in) :: status
+    write(*,'(A,I0,A)') ' [WARNING] '//trim(file)//' was not written (status ', status, ')'
+  end subroutine Warn_Not_Written
+
+
+  !! ----------------------------------------------------------
+  !! Stop on a value of atomic-output that is not one of its own, before any file is read or written: the check of the
+  !! registry (Check_Input) comes after the inputs are read and takes a part of an allowed value.
+  subroutine Check_Atomic_Output()
+    use GROOT_Config_Types_m, only: obj_io
+    implicit none
+    select case (trim(obj_io%atomic_output))
+    case ('true', 'nosync', 'false')
+    case default
+      write(*,'(A)') ' [ERROR] [GROOT-IO] atomic-output = '//trim(obj_io%atomic_output)// &
+                     ': atomic-output must be one of: true, nosync, false'
+      error stop 1
+    end select
+  end subroutine Check_Atomic_Output
+
+
+  !! ----------------------------------------------------------
+  !! Remove the temporary files that a killed run left for the outputs of GROOT, OUTPUT/rad-field* and OUTPUT/rad-wall*:
+  !! called at the set-up and at the normal end of a run, when no output is written.
+  subroutine Clean_Output_Parts()
+    use GROOT_Parameters_m, only: GROOT_phase_prefix
+    use Lib_AtomicFile,     only: atomic_clean
+    implicit none
+    call atomic_clean('OUTPUT/'//trim(GROOT_phase_prefix)//'field')
+    call atomic_clean('OUTPUT/'//trim(GROOT_phase_prefix)//'wall')
+  end subroutine Clean_Output_Parts
+
+
+  !! ----------------------------------------------------------
   subroutine write_vtk_tec(grid, IOfield, file)
     use GROOT_Config_Types_m,   only: obj_io
     use Lib_VTK
@@ -206,9 +247,14 @@ contains
       call execute_command_line('mkdir -p '//trim(localpath_vtk))
       Varnames = vtk_varnames(Varnames)
       E_IO = vtk_write_structured_multiblock(orion=IOfield,vtspath=trim(localpath_vtk)//trim(file), &
-                                                            vtmpath=trim(path)//trim(file),varnames=Varnames,time=grid%time)
+                                                            vtmpath=trim(path)//trim(file),varnames=Varnames,time=grid%time, &
+                                                            mode=trim(obj_io%atomic_output))
+      if (E_IO /= 0) call Warn_Not_Written(trim(path)//trim(file)//'.vtm', E_IO)
     else
-      E_IO = tec_write_structured_multiblock(orion=IOfield,varnames=Varnames,filename=trim(path)//trim(file)//trim(IOfield%tec%extension))
+      E_IO = tec_write_structured_multiblock(orion=IOfield,varnames=Varnames, &
+                                             filename=trim(path)//trim(file)//trim(IOfield%tec%extension), &
+                                             mode=trim(obj_io%atomic_output))
+      if (E_IO /= 0) call Warn_Not_Written(trim(path)//trim(file)//trim(IOfield%tec%extension), E_IO)
     end if
   end subroutine write_vtk_tec
 

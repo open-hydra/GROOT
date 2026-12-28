@@ -19,6 +19,7 @@ Controls the format of the radiative solution files written by GROOT (`OUTPUT/ra
 | Parameter | Default | Allowed | Required | Description |
 |-----------|---------|---------|----------|-------------|
 | sol-format | `tecplot ascii` | `tecplot ascii`, `tecplot binary`, `vtk ascii`, `vtk raw` | no | Format and encoding of the GROOT output files |
+| atomic-output | `true` | `true`, `nosync`, `false` | no | How the output files replace the previous ones: `true`, a temporary file forced to the disk and renamed over it; `nosync`, the same not forced; `false`, written in place ([How a File Is Replaced](../using.md#how-a-file-is-replaced)) |
 
 !!! note
     With `vtk ascii` or `vtk raw` GROOT writes `OUTPUT/rad-field.vtm` and `OUTPUT/rad-wall.vtm`; their block files are in `OUTPUT/vtk/`.
