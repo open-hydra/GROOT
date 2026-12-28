@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: "GROOT: Grid based RadiatiOn fOrtran Toolbox"
-version: 1.0.0
-date-released: 2026-11-14
+version: 1.1.0
+date-released: 2026-12-28
 authors:
   - family-names: "Fabiani"
     given-names: "Marco"

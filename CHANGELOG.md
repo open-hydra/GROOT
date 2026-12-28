@@ -6,6 +6,8 @@ change a build.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
 ### Added
 
 - `[GROOT-IO] atomic-output` (`true`, `nosync`, `false`; default `true`): `rad-field` and `rad-wall` replace the
@@ -54,6 +56,7 @@ change a build.
 
 First public release. See the [README](README.md) for the features.
 
-[Unreleased]: https://github.com/open-hydra/GROOT/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/open-hydra/GROOT/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/open-hydra/GROOT/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/open-hydra/GROOT/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/open-hydra/GROOT/releases/tag/v0.1.0
