@@ -20,6 +20,7 @@ change a build.
 - An output that cannot be written warns, `[WARNING] <file> was not written (status N)`, and keeps the previous file;
   the run goes on. Before, the status of the writer was not looked at.
 - `vtk_io` takes the block files of the wall from the `.vtm`.
+- ORION is required from release 2.3.0 on, whose writers replace a file only with a complete one (`Lib_AtomicFile`).
 
 ## [1.0.0] - 2026-11-14
 

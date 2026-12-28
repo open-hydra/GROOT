@@ -18,7 +18,7 @@ Before attempting to build GROOT make sure your system provides the following ex
 GROOT builds against two libraries. The releases it is tested with are in
 [Versioning](../development/versioning.md).
 
-**ORION**, by release. [ORION](https://github.com/MarcoGrossi92/ORION) 2.1.0 or a later 2.x
+**ORION**, by release. [ORION](https://github.com/MarcoGrossi92/ORION) 2.3.0 or a later 2.x
 (`GROOT_ORION_VERSION` in `CMakeLists.txt`). The first configuration selects the newest such release on GitHub and
 checks it out in `lib/ORION` (git-ignored); the file `deps.lock` (git-ignored) keeps it, so that the next
 configurations use it without the network. `-DSEMVER_UPDATE=ALL` (`./install.sh build --update-deps`) selects the

@@ -11,7 +11,7 @@ change raises `Y`, anything else `Z`.
 
 | Library | Requirement | How |
 |---|---|---|
-| ORION | `GROOT_ORION_VERSION 2.1`: 2.1.0 and later, up to 3.0.0 excluded | `semver_dependency` of `cmake/SemVerDeps.cmake` |
+| ORION | `GROOT_ORION_VERSION 2.3`: 2.3.0 and later, up to 3.0.0 excluded | `semver_dependency` of `cmake/SemVerDeps.cmake` |
 | FiNeR | `GROOT_FINER_TAG v2.3.0` | the submodule `lib/FiNeR`, checked against its `VERSION` file |
 
 `cmake/SemVerDeps.cmake` is FLINT's file, copied unmodified: update it from FLINT, never here.
@@ -19,9 +19,8 @@ A requirement accepts the releases from its own up to the next change of its lef
 number (`2.1` accepts 2.1.0 to 3.0.0 excluded, `0.3` accepts 0.3.x only). Only `vX.Y.Z` tags are
 releases; a tag such as `v2.2.0-rc1` is never selected.
 
-GROOT requires the oldest release that has everything it uses. ORION 2 changed the
-structured-multiblock readers and writers that GROOT calls, and `2.1` is the oldest 2.x it is
-tested with.
+GROOT requires the oldest release that has everything it uses. ORION `2.3`: its
+writers replace a file only with a complete one (`Lib_AtomicFile`, `[GROOT-IO] atomic-output`).
 
 FiNeR's own dependencies (PENF, FACE, FLAP, BeFoR64, StringiFor) are fetched as FiNeR's author does
 (`fobis fetch`: their default branches, `GROOT_FINER_DEPS=FREE`). If an upstream change breaks
